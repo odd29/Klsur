@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Клубника в шоколаде - Сургут</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #fff5f5;
+            color: #333;
+        }
+        
+        header {
+            background: linear-gradient(to right, #e91e63, #c2185b);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            margin: 30px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .hero-text {
+            flex: 1;
+            padding: 30px;
+            min-width: 300px;
+        }
+        
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            height: 400px;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect x="0" y="0" width="400" height="400" fill="%23c2185b"/><text x="200" y="200" font-family="Arial" font-size="20" fill="white" text-anchor="middle">Изображение клубники в шоколаде</text></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #c2185b;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin: 20px 0;
+            color: #e91e63;
+        }
+        
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #e91e63;
+            margin: 20px 0;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: #e91e63;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            background-color: #c2185b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            margin: 40px 0;
+        }
+        
+        .feature {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 20px;
+            margin: 10px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .feature i {
+            font-size: 2.5rem;
+            color: #e91e63;
+            margin-bottom: 15px;
+        }
+        
+        .order-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 40px 0;
+        }
+        
+        form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .form-group {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .cart {
+            background: #f8f8f8;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-total {
+            font-weight: bold;
+            text-align: right;
+            margin-top: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .quantity {
+            display: flex;
+            align-items: center;
+        }
+        
+        .quantity button {
+            background: #e91e63;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .quantity input {
+            width: 50px;
+            text-align: center;
+            margin: 0 10px;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        .contact-info {
+            margin: 20px 0;
+            font-size: 1.2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+            }
+            
+            .hero-image {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Клубника в шоколаде в Сургуте</h1>
+            <p>Сочная клубника в гладком шоколаде - идеальное наслаждение!</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="hero">
+            <div class="hero-text">
+                <h2>Наслаждение в каждом укусе!</h2>
+                <p>Попробуйте нашу восхитительную клубнику в гладком молочном или тёмном шоколаде. Идеальный десерт для себя или в подарок близким.</p>
+                <div class="price">Всего 100 рублей за штуку!</div>
+                <a href="#order" class="cta-button">Заказать сейчас</a>
+            </div>
+            <div class="hero-image">
+                <!-- Здесь будет изображение клубники в шоколаде -->
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <i>🍓</i>
+                <h3>Свежайшая клубника</h3>
+                <p>Мы используем только отборную свежую клубнику</p>
+            </div>
+            <div class="feature">
+                <i>🍫</i>
+                <h3>Качественный шоколад</h3>
+                <p>Премиальный бельгийский шоколад для идеального вкуса</p>
+            </div>
+            <div class="feature">
+                <i>🚚</i>
+                <h3>Быстрая доставка</h3>
+                <p>Доставим по Сургуту в течение 2 часов</p>
+            </div>
+        </div>
+        
+        <div class="order-section" id="order">
+            <h2>Закажите прямо сейчас!</h2>
+            <p>Заполните форму ниже, чтобы оформить заказ</p>
+            
+            <form id="order-form">
+                <div class="form-group">
+                    <label for="name">Ваше имя:</label>
+                    <input type="text" id="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Телефон:</label>
+                    <input type="tel" id="phone" value="89828894230" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">Адрес доставки:</label>
+                    <input type="text" id="address" placeholder="Улица, дом, квартира" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="time">Желаемое время доставки:</label>
+                    <input type="time" id="time" required>
+                </div>
+                
+                <div class="form-group">
+                    <h3>Ваш заказ:</h3>
+                    <div class="cart">
+                        <div class="cart-item">
+                            <div>Клубника в шоколаде (1 шт.)</div>
+                            <div class="quantity">
+                                <button type="button" onclick="changeQuantity(-1)">-</button>
+                                <input type="number" id="quantity" value="1" min="1" onchange="calculateTotal()">
+                                <button type="button" onclick="changeQuantity(1)">+</button>
+                            </div>
+                            <div>100 руб.</div>
+                        </div>
+                        <div class="cart-total">
+                            Итого: <span id="total">100</span> руб.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="comments">Комментарии к заказу:</label>
+                    <textarea id="comments" rows="3"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="cta-button">Оформить заказ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <h3>Клубника в шоколаде - Сургут</h3>
+            <div class="contact-info">
+                Телефон: <strong>8-982-889-42-30</strong>
+            </div>
+            <p>Доставка по всему Сургуту. Работаем с 10:00 до 22:00</p>
+        </div>
+    </footer>
+
+    <script>
+        function changeQuantity(amount) {
+            const quantityInput = document.getElementById('quantity');
+            let quantity = parseInt(quantityInput.value);
+            quantity += amount;
+            
+            if (quantity < 1) quantity = 1;
+            
+            quantityInput.value = quantity;
+            calculateTotal();
+        }
+        
+        function calculateTotal() {
+            const quantity = parseInt(document.getElementById('quantity').value);
+            const total = quantity * 100;
+            document.getElementById('total').textContent = total;
+        }
+        
+        document.getElementById('order-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const quantity = document.getElementById('quantity').value;
+            const time = document.getElementById('time').value;
+            const comments = document.getElementById('comments').value;
+            
+            // Здесь обычно происходит отправка данных на сервер
+            // В данном примере просто покажем сообщение об успехе
+            
+            alert(`Спасибо, ${name}! Ваш заказ на ${quantity} клубник(у/и) в шоколаде принят.\nДоставка по адресу: ${address} в ${time}.\nМы свяжемся с вами по телефону ${phone} для подтверждения.`);
+        });
+    </script>
+</body>
+</html>
